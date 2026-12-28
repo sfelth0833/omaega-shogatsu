@@ -2,8 +2,8 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>お前が正月に遊ぶべきゲーム</title>
 <meta name="claude:search" content="ランダムに出る関係ない質問に答えると、計算ロボットが50個の遊びから正月に遊ぶべき1つを決める診断ページ。質問は150個以上あり、同じ質問に同じ答えなら必ず同じ結果になる。50枚の札から答えるたびに札が減って行くかるた風の画面で、最後の3枚で残る1枚を当てる。結果は言葉の意味を辿った屁理屈と、その遊びがゲームの中でどう動くかの映像で出る。無料ゲーム Ludo of Kosma への入口。">
-<meta name="description" content="好きな人と関係ない質問を足すと遊ぶゲームが決まる。理由も付いて来る。">
-<meta property="og:title" content="お前が正月に遊ぶべきゲーム"><meta property="og:description" content="好きな人と関係ない質問を足すと遊ぶゲームが決まる。"><meta property="og:image" content="https://sfelth0833.github.io/omaega-shogatsu/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:site_name" content="お前が正月に遊ぶべきゲーム"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://sfelth0833.github.io/omaega-shogatsu/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:title" content="お前が正月に遊ぶべきゲーム"><meta name="twitter:description" content="好きな人と関係ない質問を足すと遊ぶゲームが決まる。"><meta name="twitter:image" content="https://sfelth0833.github.io/omaega-shogatsu/ogp.png"><meta name="theme-color" content="#cf2130"><link rel="icon" href="a/calc_lobot.png"><link rel="preload" href="a/maru.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="ランダムな質問に答えると遊ぶゲームが決まる。理由も付いて来る。">
+<meta property="og:title" content="お前が正月に遊ぶべきゲーム"><meta property="og:description" content="ランダムな質問に答えると遊ぶゲームが決まる。"><meta property="og:image" content="https://sfelth0833.github.io/omaega-shogatsu/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:site_name" content="お前が正月に遊ぶべきゲーム"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://sfelth0833.github.io/omaega-shogatsu/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:title" content="お前が正月に遊ぶべきゲーム"><meta name="twitter:description" content="ランダムな質問に答えると遊ぶゲームが決まる。"><meta name="twitter:image" content="https://sfelth0833.github.io/omaega-shogatsu/ogp.png"><meta name="theme-color" content="#cf2130"><link rel="icon" href="a/calc_lobot.png"><link rel="preload" href="a/maru.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:maru;src:url(a/maru.woff2) format("woff2");font-display:swap}</style>
 <style>
 :root{color-scheme:light;--beni:#cf2130;--fuka:#b0172a;--sumi:#1d1719;--shiro:#fff;--fuji:#b8a9ff;--koi:#5a3fae;--saku:#f7dadd;--s:clamp(1.7px,.2vw + .9px,3.2px);--cur:clamp(58px,10vh,96px);--h:clamp(236px,40vh,520px)}
@@ -88,7 +88,7 @@ h1 span{display:flex;gap:2px}h1 b{font-weight:400;width:1.36em;height:1.36em;dis
 <p id="sc" aria-live="polite"><span id="s0"></span><span id="s1"></span></p>
 <div class="rw"><div id="ro"><img src="a/calc_lobot.png" alt="計算ロボット"></div>
 <div class="fu" id="fu"><p id="sub">慎重に答えろ。</p>
-<h2 id="q">好きな人は?</h2>
+<h2 id="q">質問を読み込んでいる。</h2>
 <form id="f" autocomplete="off"><input id="in" maxlength="16" aria-labelledby="q" enterkeyhint="next"><button>答える</button></form>
 </div><div id="al"></div></div>
 <p class="nt" id="nt" hidden>答えは屁理屈を考えるAIに送る</p>
@@ -269,7 +269,6 @@ const ASK = `
 しりとり。りんごの次は?|続きはまた今度。|しりとりでりんごに続ける言葉|前の言葉の最後に繋がる>繋がる|「ん」が付かないように選ばれた>選ぶ
 合言葉決めよう。何にする?|俺も覚えた。|合言葉|知っている奴とだけ繋がる>繋がる|扉の外で言う言葉だ>外
 俺の名前何がいい?|気に入った。|計算ロボットの名前|硬い体に付けられた>硬い|呼ばれると振り向く>音`.trim().split("\n").map(l => { const [q, back, tag, ...role] = l.split("|"); return {q, back, tag, role} });
-const LOVE = ["{}は好きな人らしい>好き", "{}の名前を書く時に手が止まった>隠れる", "{}は人だと思う>人"];
 const L = [
 ["シューティング", "撃って当てる。"],
 ["リバーシ", "石2つで敵を挟む。"],
@@ -830,7 +829,7 @@ const means = (s, i) => {
   for (const c of new Set(s)) if (HAN[c]) o.push([HAN[c][0], (s == c ? w : w + "の「" + c + "」") + "は" + HAN[c][1], o.length && o[0][2] == 0 ? 1.4 : .5]);
   const h = s.normalize("NFKC"); if (/\d/.test(h) && !/年前|月前/.test(h)) o.push(["数", w + "には数字が入っている", 1.1]);
   if (!o.length) { if (/(.)\1/.test(h)) o.push(["並ぶ", w + "は同じ字が並んでいる", .8]); if (/ー|〜|~/.test(h)) o.push(["伸びる", w + "は声に出すと伸びる", .8]); if (/っ|ッ/.test(h)) o.push(["飛ぶ", w + "は途中で跳ねている", .8]); if (/[んン]$/.test(h)) o.push(["戦う", w + "は「ん」で終わる。しりとりなら負けだ", .9]); if (/[ガギグゲゴザジズゼゾダヂヅデドバビブベボがぎぐげござじずぜぞだぢづでどばびぶべぼ]/.test(h)) o.push(["重い", w + "は濁っていて響きが重い", 1]); if (/[ぱぴぷぺぽパピプペポ]/.test(h)) o.push(["軽い", w + "は響きが軽い", .8]); if (/^[a-z ]+$/i.test(h)) o.push(["外", w + "は外国の字だ", .8]) }
-  const near = o.length && o[0][2] == 0, ro = i % 4 ? Q(i - 1).role.map(x => "{}は" + x) : LOVE; if (!BLANK.test(s)) for (const r of ro) { const [t, n] = r.split(">"); o.push([n, t.replace("{}", w), i % 4 ? near ? .7 : .2 : near ? 2.2 : 1]) } return o };
+  const near = o.length && o[0][2] == 0, ro = Q(i % qs.length).role.map(x => "{}は" + x); if (!BLANK.test(s)) for (const r of ro) { const [t, n] = r.split(">"); o.push([n, t.replace("{}", w), near ? .7 : .2]) } return o };
 const roads = (from, goal) => {
   const o = []; let q = [[from, []]]; for (let d = 0; d < 5 && o.length < 5; d++) { const nx = []; for (const [n, p] of q) { for (const g of goal) if (g[0] == n) o.push([...p, [n, g[1]]]); for (const [b, s] of NET[n] || []) if (b != from && !p.some(x => x[0] == b)) nx.push([b, [...p, [n, s]]]) } q = nx } return o };
 const $ = i => document.getElementById(i), W = ms => new Promise(r => setTimeout(r, ms)), slow = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -838,7 +837,7 @@ const AI = "", BASE = /^https:\/\//.test(AI) ? AI.replace(/\/?$/, "/") : ""; // 
 let qs = [], a = [], api = self.claude || !BASE ? "" : BASE + "ai", sent = false, busy = false, no = -1, wit = null, asked = null, brain = null, web = self === top;
 const key = s => s.normalize("NFKC").toLowerCase().replace(/[\s。、.,!?！？~〜ー-]/g, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
 const hash = v => { let h = 2166136261; for (const c of v.map(key).join("|")) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return h >>> 0 };
-const terms = v => { const same = v.length < 5 || key(v[0]) == key(v[4]), o = [["", v[0] + (v.length == 5 && same ? "×2" : "")]]; if (!same) o.push([" － ", v[0]], [" ＋ ", v[4]]); for (const s of v.slice(1, 4)) o.push([" ＋ ", s]); return o };
+const terms = v => v.map((s, i) => [i ? " ＋ " : "", s]);
 const draw = (el, v, end, pop) => { el.replaceChildren(); const t = terms(v); t.forEach(([o, s], i) => { const b = document.createElement("b"); b.textContent = s; if (pop && i == t.length - 1) b.className = "n"; el.append(o, b) }); if (end) el.append(end) };
 const flat = () => terms(a).map(t => t.join("")).join("");
 const KEEP = [50, 24, 12, 6, 3, 1], NODE = Object.keys(NET), NEAR = {};
@@ -851,17 +850,17 @@ const point = (s, i) => { // 1つの答えが50枚それぞれを引っ張る強
   return L.map(([nm], p) => Object.entries(W).reduce((a, [n, w]) => a + w * AFF[p][n], 0) * 1.6 / Math.sqrt(t) + (k.length > 1 && (k.includes(key(nm)) || key(nm).includes(k)) ? 9 : 0) + (hash([s, String(i), nm, ...qs.map(x => typeof x == "number" ? String(x) : x[0])]) % 1000 / 1000 - .5) * 1.8) };
 const EVEN = [-1.26,0.28,0.44,1.66,1.01,2.21,0.82,-2.25,3.26,1.47,-3.09,0.14,2.04,-1.26,-2.15,0.94,3.1,1.53,-0.78,-0.41,3.2,-2.41,-3.09,2.01,3.2,0.18,3.7,2.39,2.84,2.71,1.82,-0.27,0.89,-0.63,-1.53,3.07,3.51,1.54,1.07,2.61,0.28,3.54,3.75,3.22,3.55,3.72,2.35,3.7,0.54,3.05];
 const run = v => { // 答えるたびに弱い札から消える
-  const S = L.map((_, p) => EVEN[p] || 0), out = [L.map((_, i) => i)]; v.forEach((s, i) => { if (i == 4 && key(v[0]) != key(s)) point(v[0], 0).forEach((x, p) => S[p] -= x * .5); point(s, i).forEach((x, p) => S[p] += x); out.push([...out[i]].sort((a, b) => S[b] - S[a] || a - b).slice(0, KEEP[i + 1]).sort((a, b) => a - b)) }); return out }, pickNo = v => run(v)[5][0];
+  const S = L.map((_, p) => EVEN[p] || 0), out = [L.map((_, i) => i)]; v.forEach((s, i) => { point(s, i).forEach((x, p) => S[p] += x); out.push([...out[i]].sort((a, b) => S[b] - S[a] || a - b).slice(0, KEEP[i + 1]).sort((a, b) => a - b)) }); return out }, pickNo = v => run(v)[5][0];
 const path = (n, g) => { const o = []; let c = n; while (c != g) { const [b, s] = NET[c].filter(([b]) => NEAR[g][b] == NEAR[g][c] - 1)[0]; o.push([b, s]); c = b } return o };
 const why = v => { // 全部の答えを同じ1つの意味へ集める
-  const no = pickNo(v), nm = L[no][0], chg = key(v[0]) != key(v[4]), I = [0, 1, 2, 3, ...(chg ? [4] : [])].filter((i, k, a) => a.findIndex(j => key(v[j]) == key(v[i])) == k); let best = null;
+  const no = pickNo(v), nm = L[no][0], I = [0, 1, 2, 3, 4].filter((i, k, a) => a.findIndex(j => key(v[j]) == key(v[i])) == k); let best = null;
   for (const [g, end] of END[no]) { const used = new Set(), o = []; let c = 0; for (const i of I) { let b = null; for (const [n, t, far] of means(v[i], i)) { const d = NEAR[g][n]; if (d == null) continue; const p = path(n, g), z = far * .8 + d * 1.6 + (d > 2 ? 4 : 0) - (n == top1(v[i], i) ? 1 : 0) + p.filter(x => used.has(x[1])).length * 1.6 + (used.has(t) ? 2 : 0) + hash([v[i], t, g]) % 100 / 300; if (!b || z < b[0]) b = [z, t, p, n] } c += b[0]; used.add(b[1]); b[2].forEach(x => used.add(x[1])); o.push([i, ...b.slice(1)]) } if (!best || c < best[0]) best = [c, g, end, o] }
   const [, g, end, o] = best, say = new Set(); return [...o.map(([i, t, p, n]) => { const l = [t.replace("{}", () => v[i]), ...p.map(x => x[1])].filter(s => !say.has(s)); l.forEach(s => say.add(s)); return [(l.length > 3 ? [l[0], ...l.slice(-2)] : l).join("。") + "。", n] }), ["全部まとめると「" + g + "」だ。" + end + "。", g], ["よって" + nm + "。", nm]] };
-const parts = v => ({play: L[pickNo(v)][0], q: qs.map(x => typeof x == "number" ? x : x.slice(0, 6)), a: v.slice(1, 4), love: key(v[0]) == key(v[4]) ? [v[0]] : [v[0], v[4]]});
-const tell = q => "決まっている遊び: " + q.play + "(" + PLAY[q.play] + ")\n" + q.q.map((n, i) => obj(n).tag + ": " + q.a[i]).join("\n") + "\n好きな人: " + q.love.join("から") + (q.love[1] ? "に途中で変えた" : "");
+const parts = v => ({play: L[pickNo(v)][0], q: Array.from({length: 5}, (_, i) => { const x = qs[i % qs.length]; return typeof x == "number" ? x : x.slice(0, 6) }), a: v.slice()});
+const tell = q => "決まっている遊び: " + q.play + "(" + PLAY[q.play] + ")\n" + q.q.map((n, i) => obj(n).tag + ": " + q.a[i]).join("\n");
 const split = t => { const o = String(t).split("\n").map(x => x.trim().replace(/^[・\-\d.)]+\s*/, "")).filter(Boolean).map(x => { const i = x.lastIndexOf("|"); return i > 0 ? [x.slice(0, i).trim().replace(/。+$/, "") + "。", x.slice(i + 1).trim().slice(0, 10)] : null }); return o.length >= 2 && o.length <= 7 && o.every(x => x && x[0].length <= 46 && x[1]) ? o : null };
 const late = (p, ms) => Promise.race([p, W(ms).then(() => null)]);
-const ask = v => { const q = parts(v), id = "ly4|" + [q.play, ...q.q.map(x => typeof x == "number" ? x : x[0]), ...q.a.map(key), ...q.love.map(key)].join("|"); if (asked?.id == id) return asked; let old = null; try { old = split(localStorage.getItem(id) || "") } catch {}
+const ask = v => { const q = parts(v), id = "ly4|" + [q.play, ...q.q.map(x => typeof x == "number" ? x : x[0]), ...q.a.map(key)].join("|"); if (asked?.id == id) return asked; let old = null; try { old = split(localStorage.getItem(id) || "") } catch {}
   const run = old ? Promise.resolve(old) : (async () => { let t = ""; if (api) { sent = true; const c = new AbortController(); setTimeout(() => c.abort(), 16500); const x = await fetch(api, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(q), signal: c.signal}); if (!x.ok) { if (x.status == 503 || x.status == 403 || x.status == 404) api = ""; return null } t = (await x.json()).text } else if (POL) { sent = true; t = await reason(q) } else if (brain) { sent = true; t = (await brain(ORDER + "\n\n" + tell(q), {modelTier: "default"})).text } else return null; let o = split(t); if (o && [...new Set(v)].filter(s => !t.includes(s)).length > 1) o = null; if (o) try { localStorage.setItem(id, o.map(x => x.join("|")).join("\n")) } catch {} return o })().catch(() => null);
   return asked = {id, run} };
 const lines = () => wit ? [...wit, ["よって" + L[no][0] + "。", L[no][0]]] : why(a);
@@ -890,7 +889,7 @@ const book = () => { $("zt").innerHTML = `集めた札 <b>${got.k.length}</b> / 
 const film = i => { $("vd").poster = "p/" + i + ".jpg"; $("vd").src = "v/" + i + ".mp4"; $("vd").play().catch(() => {}); $("how").textContent = L[i][0] + "で戦うとこうなる。" + L[i][1] };
 const swap = async f => { if (slow) return f(); $("mk").className = "a"; await W(320); f(); await W(60); $("mk").className = "z" };
 const snow = () => { const C = ["#fff", "#b8a9ff", "#f7dadd", "#1d1719"]; $("kf").replaceChildren(...Array.from({length: won ? 90 : 34}, (_, i) => { const e = document.createElement("i"), r = Math.random; e.style.cssText = `left:${r() * 100}%;background:${C[i % 4]};--d:${1.8 + r() * 2}s;--l:${r() * .6}s;--m:${r() * 160 - 80}px;--o:${r() * 900}deg`; return e })) };
-const say = i => i % 4 ? Q(i - 1).q : i ? "もう1回聞く。好きな人は?" : "好きな人は?";
+const say = i => Q(i % qs.length).q;
 const show = () => { const i = a.length, p = pick(); $("f").hidden = p; $("q").textContent = p ? "残るのはどれ?" : say(i); $("sub").textContent = i == 4 && !p ? L[goal][0] + "だな。" : i > 1 ? Q(i - 2).back : i ? "ふーん。" : linked ? "届いた質問と同じ物を出す。" : "慎重に答えろ。"; $("in").value = ""; $("nt").hidden = !(api || POL || brain); const f = linked && L[from] && !i; $("fr").hidden = !f; if (f) { const b = document.createElement("b"); b.textContent = L[from][0]; $("fr").replaceChildren("届いた結果は", b, "。同じ質問でお前も決めろ。") } };
 const deal = () => { if (take()) return; let s = []; try { s = JSON.parse(localStorage.getItem("seen")) || [] } catch {} let p = ASK.map((_, i) => i).filter(i => !s.includes(i)); if (p.length < 3) { s = []; p = ASK.map((_, i) => i) } qs = []; while (qs.length < 3) qs.push(p.splice(Math.random() * p.length | 0, 1)[0]); try { localStorage.setItem("seen", JSON.stringify([...s, ...qs])) } catch {}  ask9() };
 const post = () => { const k = location.hash.match(/^#k=([\w-]+)$/); if (k) return mine(k[1]); const m = location.hash.match(/^#q=(\d+)\.(\d+)\.(\d+)$/); if (!m) return false; const n = m.slice(1).map(Number); if (n.some(x => !ASK[x]) || new Set(n).size < 3) return false; qs = n; return true };
@@ -906,7 +905,7 @@ const QORDER = `お前は計算ロボット。正月の診断で人に聞く質�
 ・質問同士に脈絡を作らない。9個とも全く別の方向から聞く。食べ物ばかり、正月ばかりにしない。
 ・意外だけど1秒で答えられる物。答えは1語か短い言葉で済む物。はい/いいえで終わる質問は駄目。
 ・タメ口で短く。質問は16文字以内で「?」で終わる。返事は12文字以内で「。」で終わる。
-・見た目、体型、病気、性、恋愛、差別、死、政治、宗教、お金の額、住所や名前など個人を特定する事は聞かない。
+・見た目、体型、病気、性、差別、死、政治、宗教、お金の額、住所や名前など個人を特定する事は聞かない。
 ・1行に1個。形は「質問|返事|話題|答えの性質>言葉|答えの性質>言葉」。
 ・話題は質問を名詞で言い直した物で14文字以内。
 ・答えの性質は、その質問の答えなら大体当てはまる事を16文字以内で言い切る。最後の言葉は次の中から1つだけ選ぶ: ` + NODE.join("、") + `
@@ -925,7 +924,7 @@ const check = (text, keep) => { const l = text.split("\n").map(x => x.trim()).fi
   const miss = keep.filter(w => !text.includes(w)); if (miss.length > 1) return "答えの" + miss.map(w => "「" + w + "」").join("") + "が入っていない";
   return "" };
 const pol = async (msg, temp) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const x = await fetch(POL, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({model: "openai", messages: msg, temperature: temp, seed: Math.random() * 1e9 | 0, private: true}), signal: c.signal}); if (!x.ok) return ""; const d = await x.json(); return String(d?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```\w*/g, "").trim() } catch { return "" } finally { clearTimeout(t) } };
-const reason = async q => { const keep = [...new Set([...q.a, ...q.love])], msg = [{role: "system", content: ORDER}, {role: "user", content: tell(q)}]; // 屁理屈。形が駄目なら1回だけ書き直させる
+const reason = async q => { const keep = [...new Set(q.a)], msg = [{role: "system", content: ORDER}, {role: "user", content: tell(q)}]; // 屁理屈。形が駄目なら1回だけ書き直させる
   let t = await pol(msg, .9), bad = t ? check(t, keep) : "空"; if (bad && t) { t = await pol([...msg, {role: "assistant", content: t}, {role: "user", content: "形が違う。" + bad + "。決まりを守って全部書き直せ。"}], .6); bad = t ? check(t, keep) : "空" } return bad ? "" : t };
 // ---- AIが作った質問 ----
 // 1回で9個作ってもらい3個ずつ使う。署名付きなので送られたリンクの質問もサーバーで確かめられる
@@ -948,16 +947,16 @@ let linked = false, msg = "", pre = null; const from = +((location.search.match(
 const fit = (l, n) => { while (l.length && l.join("").length > n) l.shift(); return l.length ? l.join("\n") + "\n\n" : "" };
 const share = () => { draw($("req"), a, " ＝");
   const t = flat() + " ＝ " + L[no][0] + "\n\n" + fit(lines().slice(-2).map(t => t[0]), 96 - [...flat()].length) + (won ? "残る1枚も当てた\n" : "") + "#お前が正月に遊ぶべきゲーム\n", u = web && /^https/.test(location.protocol) ? new URL("r/" + no + "/", location.origin + location.pathname.replace(/[^/]*$/, "")).href + (typeof qs[0] == "number" ? "#q=" + qs.join(".") : "#k=" + pack(qs)) : ""; msg = t + u; $("x").href = "https://x.com/intent/post?text=" + encodeURIComponent(t) + (u ? "&url=" + encodeURIComponent(u) : ""); $("ln").href = "https://line.me/R/share?text=" + encodeURIComponent(t + u) };
-const recall = () => $("qa").replaceChildren(...a.map((s, i) => { const e = document.createElement("li"), q = document.createElement("span"), b = document.createElement("b"); q.textContent = i == 4 ? "もう1回、好きな人は?" : say(i); b.textContent = s; e.append(q, b); return e }));
+const recall = () => $("qa").replaceChildren(...a.map((s, i) => { const e = document.createElement("li"), q = document.createElement("span"), b = document.createElement("b"); q.textContent = say(i); b.textContent = s; e.append(q, b); return e }));
 const result = quick => { const l = L[no], n = [...l[0]].reduce((n, c) => n + (c < "\x7f" ? .55 : 1), 0); $("m").className = "r"; $("ask").hidden = true; $("res").hidden = $("st").hidden = false; $("pw").hidden = true; $("ban").textContent = "第" + KAN(no + 1) + "番"; $("nm").textContent = l[0]; $("nm").style.setProperty("--fz", `min(${innerWidth < 900 ? 82 / n : 33 / n}vw, ${innerWidth < 900 ? 84 : 92}px)`);
   $("wh").textContent = PLAY[l[0]] + (/遊び|勝ち|。/.test(PLAY[l[0]]) ? "" : "遊び"); $("hi").hidden = !won; $("hi").innerHTML = got.s > 1 ? `的中<br>${got.s}連続` : "的中"; film(no);
   $("go").textContent = GAME ? "Ludo of Kosma を遊ぶ" : "もうすぐ公開"; if (GAME) $("go").href = GAME; $("by").textContent = sent ? "答えは屁理屈を考えるAIにだけ送った。" : "答えはどこにも送っていない。"; list(); share(); ready(); recall(); book(); scrollTo(0, 0); if (!quick) { $("nm").focus({preventScroll: true}); $("mi").className = "mi n"; if (!slow) snow() } };
-const finish = async () => { busy = true; no = pickNo(a); wit = null; won = goal == no; const job = api || POL || brain ? ask(a).run : null, t0 = performance.now(); new Image().src = "p/" + no + ".jpg"; $("in").blur(); $("f").hidden = true; $("sub").textContent = key(a[0]) == key(a[4]) ? "変わってないな。" : "さっきと違う。"; $("q").textContent = "最後の1枚"; sweep(top1(a[4], 4)); score(); $("ro").className = "calc";
+const finish = async () => { busy = true; no = pickNo(a); wit = null; won = goal == no; const job = api || POL || brain ? ask(a).run : null, t0 = performance.now(); new Image().src = "p/" + no + ".jpg"; $("in").blur(); $("f").hidden = true; $("sub").textContent = "5つの答えが揃ったな。"; $("q").textContent = "最後の1枚"; sweep(top1(a[4], 4)); score(); $("ro").className = "calc";
   if (!got.k.includes(no)) got.k.push(no); got.n++; got.s = won ? got.s + 1 : 0; if (won) got.h++; try { localStorage.setItem("fuda", JSON.stringify(got)) } catch {}
   if (!slow) { await W(750); $("sub").textContent = won ? "当たりだ。" : "惜しい。" + L[goal][0] + "は飛んだ。"; if (won) { $("yo").textContent = "的中"; kick($("yo"), "on") } await W(900); if (job) { let ok = false; const lim = api || POL ? 10000 : 40000; job.then(() => ok = true); for (let i = 0; !ok && performance.now() - t0 < lim; i++) { $("sub").textContent = "5つの答えを混ぜている"; $("q").textContent = a[i % 5]; kick($("q"), "n"); await W(420) } wit = await late(job, 50) } } else if (job) wit = await late(job, api || POL ? 10000 : 40000);
   await swap(() => { result(); $("ro").className = "" }); busy = false;
   if (job && !wit) { const k = no, v = a.join("|"); job.then(o => { if (o && no == k && a.join("|") == v && !$("res").hidden) { wit = o; list(); share(); ready(); $("pw").hidden = true } }) } }; // AIが遅れて届いたら差し替える
-$("f").addEventListener("submit", async e => { e.preventDefault(); if (busy || pick()) return; const said = $("in").value.trim() || "無言"; if (!a.length && gate) { busy = true; $("sub").textContent = "質問を考えている"; await late(gate, vk == "wait" ? 8000 : 3500); gate = null; if (vk == "wait" && linked) { linked = false; qs = []; deal() } vk = null; busy = false } a.push(said); if (a.length == 5) return finish(); const i = a.length - 1; sweep(top1(a[i], i)); score(); kick($("ro"), "nod"); if (a.length == 4 && (api || POL)) ask([...a, a[0]]); show(); kick($("fu"), "fu n"); $("in").focus({preventScroll: true}) });
+$("f").addEventListener("submit", async e => { e.preventDefault(); if (busy || pick()) return; const said = $("in").value.trim() || "無言"; if (!a.length && gate) { busy = true; $("sub").textContent = "質問を考えている"; await late(gate, vk == "wait" ? 8000 : 3500); gate = null; if (vk == "wait" && linked) { linked = false; qs = []; deal() } vk = null; busy = false } a.push(said); if (a.length == 5) return finish(); const i = a.length - 1; sweep(top1(a[i], i)); score(); kick($("ro"), "nod"); show(); kick($("fu"), "fu n"); $("in").focus({preventScroll: true}) });
 document.addEventListener("keydown", e => { if (!pick() || busy || rest) return; const C = [...$("bo").children], k = +e.key - 1, f = C.indexOf(document.activeElement); if (C[k]) { e.preventDefault(); aim(+C[k].dataset.i) } else if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); C[(f + (e.key == "ArrowRight" ? 1 : C.length - 1 + (f < 0))) % C.length].focus() } });
 $("bo").addEventListener("click", e => { const c = e.target.closest(".c"); if (c) aim(+c.dataset.i) });
 $("zu").addEventListener("click", e => { const c = e.target.closest(".c.k"); if (c) { film(+c.dataset.i); $("vd").scrollIntoView({block: "center", behavior: slow ? "auto" : "smooth"}) } });
